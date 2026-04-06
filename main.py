@@ -26,26 +26,7 @@ app = FastAPI(
 # members → public router handles its own per-route auth (POST /members/ is open for registration)
 # tasks & access → fully protected at router level
 app.include_router(auth_router, prefix="/auth", tags=["Auth"])
-app.include_router(members_router, prefix=# Application
-APP_NAME=NexLedger
-
-# Database
-DB_URL=postgresql://nextledger_user:y9Ifba92Axe72MGhw8Og4lS8SIpqnJln@dpg-d79midua2pns73e76t40-a/nextledger
-# Admin Member
-ADMIN_NAME=Admin
-ADMIN_EMAIL=admin@nexledger.io
-ADMIN_PASSWORD=admin123
-
-# Auditor Member
-AUDITOR_NAME=Auditor
-AUDITOR_EMAIL=auditor@nexledger.io
-AUDITOR_PASSWORD=auditor123
-
-# Viewer Member
-VIEWER_NAME=Viewer
-VIEWER_EMAIL=viewer@nexledger.io
-VIEWER_PASSWORD=viewer123
-"/members", tags=["Members"], dependencies=[Depends(get_current_member)])
+app.include_router(members_router, prefix="/members", tags=["Members"], dependencies=[Depends(get_current_member)])
 app.include_router(tasks_router, prefix="/tasks", dependencies=[Depends(get_current_member)], tags=["Tasks"])
 
 
